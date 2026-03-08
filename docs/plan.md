@@ -19,14 +19,16 @@ C.Moduļu plāns
     readme.md - projekta dokumentācija
 
 app.py saturēs funkcijas
-
+    add- funkcija pievienos jaunus ierakstus
+    show- funkcija parādīs izdevumus
+    exit- funkcija izies no programmas
 
 storage.py saturēs funkcijas:
-    open- kas atvērs JSON failu
     save_expenses- kas JSON failu saglabās
-    load_expenses- kas failu atvērs
+    load_expenses- kas JSON failu atvērs
 
 logic.py saturēs funkcijas:
+    sum_total- kas aprēķinās summu
 
 export.py saturēs funkcijas
     export_csv, kas eksportēs informāciju uz csv failu

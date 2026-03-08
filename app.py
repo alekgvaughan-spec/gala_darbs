@@ -1,0 +1,105 @@
+from storage import load_expenses, save_expenses
+import sys
+import os
+import json
+
+
+
+
+
+"""
+start choice- function shows options from which to choose
+
+args
+None
+
+returns
+printed message with choice
+
+"""
+def start_choice():
+    print("1)Pievienot izdevumu")
+    print("2)Parādīt izdevumus")
+    print("7)Iziet")
+    ievade=input()
+    if ievade=="7":
+        print("exit")
+    if ievade=="1":
+        print("Datums (YYYY-MM-DD)")
+        datums=input()
+        print(f"Datums - {datums}")
+        print(f"Kategorija: {CATEGORIES})
+        print("Izvēlies(1-7)")
+        kategorija=CATEGORIES[int(input())-1]
+        print("Summa (EUR):")
+        summa=input()
+        print("Apraksts:")
+        apraksts=input()
+        add(datums, kategorija, summa, apraksts)
+    if ievade=="2":
+        list()
+
+
+CATEGORIES = [
+    "1)Ēdiens",
+    "2)Transports",
+    "3)Izklaide",
+    "4)Komunālie maksājumi",
+    "5)Veselība",
+    "6)Iepirkšanās",
+    "7)Cits"
+]
+
+
+
+"""Add new expenses list entry
+    args
+    Datums, Kategorija, summa, apraksts- information we need to add to list
+
+    returns
+    added entries in JSON file
+ """
+
+def add(datums,kategorija,summa,apraksts):
+   # print("ADD FUNCTION RUNNING")
+    izdevumu_saraksts = load_expenses()
+    izdevumu_saraksts.append({"datums": datums,"kategorija": kategorija,"summa":summa,"apraksts":apraksts})
+    save_expenses(izdevumu_saraksts)
+    print(f"Pievienots: {datums} / {kategorija} / {summa} / {apraksts}")
+    return True
+
+"""
+list function- prints list of all entries
+
+args
+None
+
+returns
+list of all entries
+"""
+
+def list():
+    izdevumu_saraksts = load_expenses() 
+    print("Izdevumu saraksts:")
+    for item in izdevumu_saraksts:
+        print(f"{item['datums']} / {item['kategorija']} / {item['summa']} / {item['apraksts']}")
+    return True
+"""
+clear function- clears all entries in storage file
+
+args
+none
+
+returns
+empty list
+"""
+def clear():
+    save_expenses([])
+    print("expenses list cleared.")
+
+
+
+
+if __name__ == "__main__":
+  start_choice()
+  
