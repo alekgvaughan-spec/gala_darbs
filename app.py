@@ -33,8 +33,12 @@ def start_choice():
         print(f"Kategorija: {CATEGORIES}")
         print("Izvēlies(1-7)")
         kategorija=CATEGORIES[int(input())-1]
-        print("Summa (EUR):")
-        summa=input()
+        check=False
+        #Jāpārbauda vai ievadīts ir skaitlis
+        while check==False:
+            print("Summa (EUR):")
+            summa=input()
+            check=check_numb(summa)
         print("Apraksts:")
         apraksts=input()
         add(datums, kategorija, summa, apraksts)
@@ -101,7 +105,28 @@ empty list
 def clear():
     save_expenses([])
     print("expenses list cleared.")
+"""
+Check_numb- check if inserted is a positive number
 
+args
+value
+
+returns
+True- positive number
+False- not positive number
+"""
+def check_numb(skaitlis):
+    try:
+        skaitlis = float(skaitlis)
+    except ValueError:
+        print("Expense must be number")
+        return False
+
+    if skaitlis < 0:
+        print("Expense cannot be negative")
+        return False
+
+    return True
 
 
 
