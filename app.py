@@ -1,5 +1,6 @@
 from storage import load_expenses, save_expenses
 from logic import sum_total
+from datetime import date, datetime
 import sys
 import os
 import json
@@ -27,8 +28,11 @@ def start_choice():
         print("exit")
         sys.exit
     if ievade=="1":
-        print("Datums (YYYY-MM-DD)")
-        datums=input()
+        print("Datums (YYYY-MM-DD):")
+        check=False
+        while check==False:
+            datums=input()
+            check=is_valid_date(datums)
         print(f"Datums - {datums}")
         print(f"Kategorija: {CATEGORIES}")
         print("Izvēlies(1-7)")
@@ -127,9 +131,25 @@ def check_numb(skaitlis):
         return False
 
     return True
+""""
+is_valid_date- function checks if the date is in correct form
 
+args
+Inserted value
+
+returns
+True- date format is correct
+False- date format is not correct
+"""
+def is_valid_date(text):
+    #Pārbauda, vai teksts ir derīgs datums YYYY-MM-DD formātā
+    try:
+        datetime.strptime(text, "%Y-%m-%d")
+        return True
+    except ValueError:
+        print("Date format is not correct. Try again!")
+        return False
 
 
 if __name__ == "__main__":
-  start_choice()
-  
+    start_choice()

@@ -22,5 +22,11 @@
     "kategorija": "1)Ēdiens",
     "summa": "45",
     "apraksts": "Restorāns"
+  },
+  {
+    "datums": "1978-05-12",
+    "kategorija": "2)Transports",
+    "summa": "30",
+    "apraksts": "Mēnešbiļete"
   }
 ]
