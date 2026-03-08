@@ -1,4 +1,5 @@
 from storage import load_expenses, save_expenses
+from logic import sum_total
 import sys
 import os
 import json
@@ -24,11 +25,12 @@ def start_choice():
     ievade=input()
     if ievade=="7":
         print("exit")
+        sys.exit
     if ievade=="1":
         print("Datums (YYYY-MM-DD)")
         datums=input()
         print(f"Datums - {datums}")
-        print(f"Kategorija: {CATEGORIES})
+        print(f"Kategorija: {CATEGORIES}")
         print("Izvēlies(1-7)")
         kategorija=CATEGORIES[int(input())-1]
         print("Summa (EUR):")
@@ -38,8 +40,11 @@ def start_choice():
         add(datums, kategorija, summa, apraksts)
     if ievade=="2":
         list()
+        print(f"Kopējā izmaksu summa ir {sum_total()} EUR")
+        
 
 
+#saraksts ar kategorijām
 CATEGORIES = [
     "1)Ēdiens",
     "2)Transports",
@@ -65,7 +70,7 @@ def add(datums,kategorija,summa,apraksts):
     izdevumu_saraksts = load_expenses()
     izdevumu_saraksts.append({"datums": datums,"kategorija": kategorija,"summa":summa,"apraksts":apraksts})
     save_expenses(izdevumu_saraksts)
-    print(f"Pievienots: {datums} / {kategorija} / {summa} / {apraksts}")
+    print(f"Pievienots: {datums} / {kategorija} / {summa} EUR / {apraksts}")
     return True
 
 """
