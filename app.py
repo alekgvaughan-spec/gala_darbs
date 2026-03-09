@@ -24,6 +24,7 @@ def start_choice():
     print("2)Parādīt izdevumus")
     print("3)Filtrēt")
     print("4)Kopsavilkums pa kategorijām")
+    print("5)Dzēst ierakstu")
     print("7)Iziet")
     ievade=input()
     if ievade=="7":
@@ -85,8 +86,17 @@ def start_choice():
         print("Expenses by category:")
         izdevumu_saraksts = load_expenses()
         for item in CATEGORIES:
-            print(f"{item_num}) {item}- {sum_by_category(izdevumu_saraksts,item)} EUR")
-            item_num+=1
+            if sum_by_category(izdevumu_saraksts,item)>0:
+                print(f"{item_num}) {item}- {sum_by_category(izdevumu_saraksts,item)} EUR")
+                item_num+=1
+    #dzēšanas daļa
+    if ievade=="5":
+        izdevumu_saraksts = load_expenses()
+        i = 1
+        for item in izdevumu_saraksts:
+            print(f"{i}) {item['datums']} / {item['kategorija']} / {item['summa']}" / [item['apraksts']])
+            i += 1
+
        
 
 
