@@ -64,3 +64,20 @@ gives back "datums"part
 """
 def get_date(item):
     return item["datums"]
+
+"""
+sum_by_category- gives total cost of this category expenses
+
+args
+expenses information
+category- category which we need to use
+
+returns
+sum expenses for this category
+"""
+def sum_by_category(expenses,category):
+    sum=0
+    for item in expenses:
+        if item['kategorija']==category:
+            sum+=float(item['summa'])
+    return sum

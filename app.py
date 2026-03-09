@@ -1,5 +1,5 @@
 from storage import load_expenses, save_expenses
-from logic import sum_total, filter_by_month, get_year_months, get_date
+from logic import sum_total, filter_by_month, get_year_months, get_date, sum_by_category
 from datetime import date, datetime
 import sys
 import os
@@ -23,6 +23,7 @@ def start_choice():
     print("1)Pievienot izdevumu")
     print("2)Parādīt izdevumus")
     print("3)Filtrēt")
+    print("4)Kopsavilkums pa kategorijām")
     print("7)Iziet")
     ievade=input()
     if ievade=="7":
@@ -78,6 +79,14 @@ def start_choice():
              sum_month+=float(item['summa'])
              count+=1
         print(f"Kopā: {sum_month} EUR ({count} ieraksti/s)")
+    #sum by category daļa
+    if ievade=="4":
+        item_num=1
+        print("Expenses by category:")
+        izdevumu_saraksts = load_expenses()
+        for item in CATEGORIES:
+            print(f"{item_num}) {item}- {sum_by_category(izdevumu_saraksts,item)} EUR")
+            item_num+=1
        
 
 
