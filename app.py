@@ -34,7 +34,10 @@ def start_choice():
             datums=input()
             check=is_valid_date(datums)
         print(f"Datums - {datums}")
-        print(f"Kategorija: {CATEGORIES}")
+        item_num=1
+        for item in CATEGORIES:
+            print(f"{item_num}) {item}")
+            item_num+=1
         print("Izvēlies(1-7)")
         kategorija=CATEGORIES[int(input())-1]
         check=False
@@ -47,20 +50,22 @@ def start_choice():
         apraksts=input()
         add(datums, kategorija, summa, apraksts)
     if ievade=="2":
+        izdevumu_saraksts = load_expenses()
+        print("Datums /  Kategorija / summa / apraksts")
         list()
-        print(f"Kopējā izmaksu summa ir {sum_total()} EUR")
+        print(f"Kopējā izmaksu summa ir {sum_total(izdevumu_saraksts)} EUR")
         
 
 
 #saraksts ar kategorijām
 CATEGORIES = [
-    "1)Ēdiens",
-    "2)Transports",
-    "3)Izklaide",
-    "4)Komunālie maksājumi",
-    "5)Veselība",
-    "6)Iepirkšanās",
-    "7)Cits"
+    "Ēdiens",
+    "Transports",
+    "Izklaide",
+    "Komunālie maksājumi",
+    "Veselība",
+    "Iepirkšanās",
+    "Cits"
 ]
 
 

@@ -10,8 +10,7 @@ returns
 total sum
 """
 
-def sum_total():
-    izdevumu_saraksts = load_expenses()
+def sum_total(izdevumu_saraksts):
     total_price=0
     for item in izdevumu_saraksts:
         total_price=total_price+float(item['summa'])       

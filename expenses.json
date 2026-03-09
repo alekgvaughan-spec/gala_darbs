@@ -28,5 +28,17 @@
     "kategorija": "2)Transports",
     "summa": "30",
     "apraksts": "Mēnešbiļete"
+  },
+  {
+    "datums": "1998-12-25",
+    "kategorija": "7)Cits",
+    "summa": "45",
+    "apraksts": "Zvani"
+  },
+  {
+    "datums": "1998-12-12",
+    "kategorija": "Komunālie maksājumi",
+    "summa": "78",
+    "apraksts": "Ūdens"
   }
 ]
