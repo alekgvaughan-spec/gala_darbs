@@ -1,5 +1,5 @@
 from storage import load_expenses, save_expenses
-from logic import sum_total
+from logic import sum_total, filter_by_month, get_year_months, get_date
 from datetime import date, datetime
 import sys
 import os
@@ -22,11 +22,13 @@ printed message with choice
 def start_choice():
     print("1)Pievienot izdevumu")
     print("2)Parādīt izdevumus")
+    print("3)Filtrēt")
     print("7)Iziet")
     ievade=input()
     if ievade=="7":
         print("exit")
         sys.exit
+    #daļa lai pievienotu papildus ierakstu
     if ievade=="1":
         print("Datums (YYYY-MM-DD):")
         check=False
@@ -49,12 +51,34 @@ def start_choice():
         print("Apraksts:")
         apraksts=input()
         add(datums, kategorija, summa, apraksts)
+    #izmaksu saraksta daļa
     if ievade=="2":
         izdevumu_saraksts = load_expenses()
         print("Datums /  Kategorija / summa / apraksts")
         list()
         print(f"Kopējā izmaksu summa ir {sum_total(izdevumu_saraksts)} EUR")
-        
+    #filter daļa
+    if ievade=="3":
+        izdevumu_saraksts = load_expenses()
+        months=get_year_months(izdevumu_saraksts)
+        i = 1
+        for month in months:
+            print(f"{i}) {month}")
+            i = i + 1
+        print("Izvēlies mēnesi:")
+        choice = int(input()) - 1
+        selected_month = months[choice]
+        izdevumu_saraksts.sort(key=get_date)
+        filtered = filter_by_month(izdevumu_saraksts, selected_month)
+        print("Datums /  Kategorija / summa / apraksts")
+        sum_month=0
+        count=0
+        for item in filtered:
+             print(f"{item['datums']} / {item['kategorija']} / {item['summa']} / {item['apraksts']}")
+             sum_month+=float(item['summa'])
+             count+=1
+        print(f"Kopā: {sum_month} EUR ({count} ieraksti/s)")
+       
 
 
 #saraksts ar kategorijām

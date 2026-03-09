@@ -1,37 +1,37 @@
 [
   {
     "datums": "1998-11-12",
-    "kategorija": "2)Transports",
+    "kategorija": "Transports",
     "summa": "10",
     "apraksts": "pirmais"
   },
   {
     "datums": "2008-12-23",
-    "kategorija": "6)Iepirkšanās",
+    "kategorija": "Iepirkšanās",
     "summa": "80",
     "apraksts": "dāvana"
   },
   {
     "datums": "2005-11-05",
-    "kategorija": "6)Iepirkšanās",
+    "kategorija": "Iepirkšanās",
     "summa": "66.30",
     "apraksts": "Biļetes"
   },
   {
     "datums": "1998-12-24",
-    "kategorija": "1)Ēdiens",
+    "kategorija": "Ēdiens",
     "summa": "45",
     "apraksts": "Restorāns"
   },
   {
     "datums": "1978-05-12",
-    "kategorija": "2)Transports",
+    "kategorija": "Transports",
     "summa": "30",
     "apraksts": "Mēnešbiļete"
   },
   {
     "datums": "1998-12-25",
-    "kategorija": "7)Cits",
+    "kategorija": "Cits",
     "summa": "45",
     "apraksts": "Zvani"
   },
