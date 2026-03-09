@@ -12,12 +12,6 @@
     "apraksts": "dāvana"
   },
   {
-    "datums": "2005-11-05",
-    "kategorija": "Iepirkšanās",
-    "summa": "66.30",
-    "apraksts": "Biļetes"
-  },
-  {
     "datums": "1998-12-24",
     "kategorija": "Ēdiens",
     "summa": "45",
@@ -36,15 +30,15 @@
     "apraksts": "Zvani"
   },
   {
-    "datums": "1998-12-12",
-    "kategorija": "Komunālie maksājumi",
-    "summa": "78",
-    "apraksts": "Ūdens"
-  },
-  {
     "datums": "2026-02-16",
     "kategorija": "Izklaide",
     "summa": "30",
     "apraksts": "Ballīte"
+  },
+  {
+    "datums": "2026-02-14",
+    "kategorija": "Cits",
+    "summa": "16.5",
+    "apraksts": "Ziedi"
   }
 ]

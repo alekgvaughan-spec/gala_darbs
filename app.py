@@ -93,10 +93,24 @@ def start_choice():
     if ievade=="5":
         izdevumu_saraksts = load_expenses()
         i = 1
+        print("Numurs / datums / kategorija / summa / apraksts")
         for item in izdevumu_saraksts:
-            print(f"{i}) {item['datums']} / {item['kategorija']} / {item['summa']}" / [item['apraksts']])
+            print(f"{i}) {item['datums']} / {item['kategorija']} / {item['summa']} / {item['apraksts']}")
             i += 1
-
+        print("Kuru dzēst? (numurs vai 0, lai atceltu)")
+        dzest=int(input())
+        if dzest==0:
+            print("exit")
+            sys.exit
+        elif dzest<0 or dzest>i:
+            print("Izdevuma ar šādu numuru nav")
+            sys.exit
+        else:
+            item=izdevumu_saraksts[dzest-1]
+            print(f"Dzēsts: {dzest}) {item['datums']} / {item['kategorija']} / {item['summa']} / {item['apraksts']}")
+            del izdevumu_saraksts[dzest-1]
+            save_expenses(izdevumu_saraksts, 'expenses.json')
+        
        
 
 
