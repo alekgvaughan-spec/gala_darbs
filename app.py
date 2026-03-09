@@ -1,6 +1,7 @@
 from storage import load_expenses, save_expenses
 from logic import sum_total, filter_by_month, get_year_months, get_date, sum_by_category
 from datetime import date, datetime
+from export import export_to_csv
 import sys
 import os
 import json
@@ -25,6 +26,7 @@ def start_choice():
     print("3)Filtrēt")
     print("4)Kopsavilkums pa kategorijām")
     print("5)Dzēst ierakstu")
+    print("6)CSV exports")
     print("7)Iziet")
     ievade=input()
     if ievade=="7":
@@ -110,6 +112,13 @@ def start_choice():
             print(f"Dzēsts: {dzest}) {item['datums']} / {item['kategorija']} / {item['summa']} / {item['apraksts']}")
             del izdevumu_saraksts[dzest-1]
             save_expenses(izdevumu_saraksts, 'expenses.json')
+    #CSV eksports
+    if ievade=="6":
+        print(f"input {ievade}")
+        izdevumu_saraksts = load_expenses()
+        export_to_csv(izdevumu_saraksts)
+        print("CSV fails izveidots")
+
         
        
 
