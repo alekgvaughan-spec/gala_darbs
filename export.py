@@ -1,8 +1,8 @@
 import csv
 
-def export_to_csv(expenses):
+def export_to_csv(expenses, filename):
     #Rakstīšana
-    with open("dati.csv", "w", newline="", encoding="utf-8-sig") as f:
+    with open(filename, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
         writer.writerow(["Datums","Kategorija","summa","Apraksts"])
         for item in expenses:

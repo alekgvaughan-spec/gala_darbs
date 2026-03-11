@@ -114,9 +114,10 @@ def start_choice():
             save_expenses(izdevumu_saraksts, 'expenses.json')
     #CSV eksports
     if ievade=="6":
-        print(f"input {ievade}")
         izdevumu_saraksts = load_expenses()
-        export_to_csv(izdevumu_saraksts)
+        print("Faila nosaukums")
+        filename=input()
+        export_to_csv(izdevumu_saraksts,filename)
         print("CSV fails izveidots")
 
         
