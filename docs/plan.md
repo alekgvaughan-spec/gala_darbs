@@ -1,10 +1,10 @@
 A. Programmas apraksts
-    Programma saglabās izmaksas json failā. Šīm izmaksām varēs piekļūt, parādīt informāciju ...
+    Programma saglabās izmaksas json failā. Šīm izmaksām varēs piekļūt, ievadīt, apskatīt un pārvaldīt savus izdevumus. Programma var aprēķināt kopējo izdevumu summu, filtrēt ierakstus pēc datuma un eksportēt datus uz CSV failu.
 
 B. Datu struktūra
-    Viens ieraksts izskatīsies šādi
-    ...
-    Struktūra ir domāta, lai labāk sakārtotu ierakstus pēc datumiem ...
+    Viens ieraksts izskatīsies šādi  {"datums","kategorija","summa","apraksts"}
+    
+    Struktūra ir domāta, lai labāk sakārtotu ierakstus pēc datumiem, kas ir viena no funkcijām. Tāpat arī būs nepieciešam filtrēšana pēc kategorijām.
 
 C.Moduļu plāns
     Projektā būs app.py, storage.py, logic.py, export.py and expenses.json faili.
@@ -19,9 +19,14 @@ C.Moduļu plāns
     readme.md - projekta dokumentācija
 
 app.py saturēs funkcijas
+    start_choice- kopējā funkcija, kas prasīs ievadi no termināļa
     add- funkcija pievienos jaunus ierakstus
-    show- funkcija parādīs izdevumus
+    list- funkcija, kas parādīs sarakstu ar ierakstiem
     exit- funkcija izies no programmas
+    clear- kas izdzēsīs ierakstus no json faila
+    check_numb- validators, vai ir ievadīts skaitlis izmaksu pozīcijā
+    is_valid_date- validators, kas pārbaudīs vai datums ir pareizā formātā
+
 
 storage.py saturēs funkcijas:
     save_expenses- kas JSON failu saglabās
@@ -29,9 +34,11 @@ storage.py saturēs funkcijas:
 
 logic.py saturēs funkcijas:
     sum_total- kas aprēķinās summu
+    sum_by_category- kas aprēķinās summu katrai kategorijai atsevišķi
+    get_date, filter_by_month, get_year_months- palīgfunkcijas, lai apstrādātu ierakstus ar datumiem
 
 export.py saturēs funkcijas
-    export_csv, kas eksportēs informāciju uz csv failu
+    export_to_csv, kas eksportēs informāciju uz csv failu
 
 D.Lietotāja scenāriji
 Scenāriju piemēri:

@@ -59,7 +59,9 @@ def start_choice():
     if ievade=="2":
         izdevumu_saraksts = load_expenses()
         print("Datums /  Kategorija / summa / apraksts")
+        print("-----------------------------------------")
         list()
+        print("-----------------------------------------")
         print(f"Kopējā izmaksu summa ir {sum_total(izdevumu_saraksts)} EUR")
     #filter daļa
     if ievade=="3":
@@ -75,12 +77,14 @@ def start_choice():
         izdevumu_saraksts.sort(key=get_date)
         filtered = filter_by_month(izdevumu_saraksts, selected_month)
         print("Datums /  Kategorija / summa / apraksts")
+        print("------------------------------------")
         sum_month=0
         count=0
         for item in filtered:
              print(f"{item['datums']} / {item['kategorija']} / {item['summa']} / {item['apraksts']}")
              sum_month+=float(item['summa'])
              count+=1
+        print("-------------------------------------")
         print(f"Kopā: {sum_month} EUR ({count} ieraksti/s)")
     #sum by category daļa
     if ievade=="4":
